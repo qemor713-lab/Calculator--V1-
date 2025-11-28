@@ -1,0 +1,217 @@
+/* --- Default (Light) Mode Styles --- */
+:root {
+    --bg-color: #f7f7f7;
+    --container-bg: white;
+    --text-color: #333;
+    --heading-color: #333;
+    --border-color: #ccc;
+    --hover-bg: #f0f0f0;
+    --faded-color: #bbb;
+    --modal-bg: #fefefe;
+    --input-bg: white;
+    --input-border: #ccc;
+    --current-day-bg: #007bff;
+    --current-day-hover: #0056b3;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.calendar-container {
+    width: 400px;
+    background-color: var(--container-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* --- Header & Navigation --- */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+    margin: 0;
+    color: var(--heading-color);
+}
+
+.calendar-header button {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.calendar-header button:hover {
+    background-color: var(--hover-bg);
+}
+
+.week-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+/* --- Calendar Grid & Cells --- */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.date-cell {
+    padding: 10px 0;
+    text-align: center;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.1s;
+    height: 40px; 
+    line-height: 20px; 
+    position: relative;
+    color: var(--text-color);
+}
+
+.date-cell:hover {
+    background-color: var(--hover-bg);
+}
+
+.current-day {
+    background-color: var(--current-day-bg);
+    color: white !important; /* Override default text color */
+    font-weight: bold;
+}
+
+.current-day:hover {
+    background-color: var(--current-day-hover);
+}
+
+.faded {
+    color: var(--faded-color);
+}
+
+/* --- Event Markers --- */
+.event-marker {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #ff5722; 
+}
+
+.birthday-marker {
+    background-color: #fcc419; 
+}
+
+/* --- Action Buttons --- */
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.action-btn {
+    flex: 1; 
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-event-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.today-btn {
+    background-color: #6c757d; 
+    color: white;
+}
+
+.dark-mode-toggle {
+    background-color: #4a90e2; /* Blue for the toggle */
+    color: white;
+}
+.dark-mode-toggle:hover {
+    background-color: #3b7cdb;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* !!! DARK MODE STYLES !!!                            */
+/* -------------------------------------------------------------------------- */
+
+body.dark-mode {
+    --bg-color: #121212;
+    --container-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --heading-color: #ffffff;
+    --border-color: #333;
+    --hover-bg: #2a2a2a;
+    --faded-color: #666;
+    --modal-bg: #282828;
+    --input-bg: #333;
+    --input-border: #444;
+}
+
+.dark-mode .calendar-container {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode .calendar-header button {
+    border-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.dark-mode .calendar-header button:hover {
+    background-color: #333;
+}
+
+.dark-mode .date-cell {
+    color: var(--text-color);
+}
+
+.dark-mode .date-cell:hover {
+    background-color: var(--hover-bg);
+}
+
+.dark-mode .modal-content {
+    background-color: var(--modal-bg);
+}
+
+.dark-mode .modal-content h3,
+.dark-mode .modal-content label {
+    color: var(--text-color);
+}
+
+.dark-mode .modal-content form input,
+.dark-mode .modal-content form select {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-color);
+}
